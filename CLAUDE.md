@@ -59,6 +59,12 @@ Nenhum ainda. A seção não existe; quando chegarem, adicionar abaixo do card d
 A Drop Studio (@dropstudiomg) não é cliente e foi tirada do carrossel a pedido do João. Ela só aparece no crédito do story de bastidores.
 O carrossel repete a lista 4 vezes (2 visíveis + 2 cópias) para o loop não abrir espaço em telas largas.
 
+## Hospedagem
+- **GitHub Pages**: publicado direto da branch `main`, pasta raiz (Settings → Pages → Deploy from a branch). Endereço: https://gnardydev.github.io/site-de-portfolio-de-filmmaker/
+- `.nojekyll` na raiz: o Pages serve os arquivos como estão, sem processar com Jekyll.
+- Todos os caminhos do site são relativos (`assets/...`), então funcionam no subcaminho do Pages.
+- Atenção: tudo que está no repositório fica acessível pelo endereço do Pages, inclusive este CLAUDE.md e `assets/raw/`.
+
 ## Redes / contato
 - Instagram: https://www.instagram.com/joaomnzes_/ (@joaomnzes_)
 - WhatsApp: https://wa.me/5531973067133 (+55 31 97306-7133)
