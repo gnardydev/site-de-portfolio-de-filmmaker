@@ -61,6 +61,9 @@ O carrossel repete a lista 4 vezes (2 visíveis + 2 cópias) para o loop não ab
 
 ## Hospedagem
 - **GitHub Pages**: publicado direto da branch `main`, pasta raiz (Settings → Pages → Deploy from a branch). Endereço: https://gnardydev.github.io/site-de-portfolio-de-filmmaker/
+- **Domínio próprio**: `jlfilmmaker.com.br` (comprado na Hostinger). O arquivo `CNAME` na raiz guarda o domínio; não apagar.
+- **DNS na Hostinger**: 4 registros A em `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; CNAME `www` → `gnardydev.github.io`. Em Settings → Pages: Custom domain `jlfilmmaker.com.br` + Enforce HTTPS.
+- `og:image`, `og:url` e `canonical` usam o endereço absoluto `https://jlfilmmaker.com.br/`.
 - `.nojekyll` na raiz: o Pages serve os arquivos como estão, sem processar com Jekyll.
 - Todos os caminhos do site são relativos (`assets/...`), então funcionam no subcaminho do Pages.
 - Atenção: tudo que está no repositório fica acessível pelo endereço do Pages, inclusive este CLAUDE.md e `assets/raw/`.
