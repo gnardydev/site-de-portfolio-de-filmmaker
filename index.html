@@ -439,6 +439,33 @@ dialog.player.is-vertical[open]{grid-template-columns:auto minmax(300px,400px)}
   };
   applyMode(); mq.addEventListener('change', applyMode);
 
+  /* Trabalhos selecionados: ao rolar, a página para no próximo projeto (centralizado na tela).
+     Uma rolagem curta leva ao próximo; uma longa vai para o mais próximo. Fora da seção, a rolagem é livre. */
+  const stops = [...document.querySelectorAll('.work .film, .work .cta-row')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const mid = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+  let startY = scrollY, onStop = null, aim = null, timer;
+  const settle = () => {
+    if (aim !== null && Math.abs(scrollY - aim) < 3) { aim = null; startY = scrollY; return; }
+    aim = null;
+    const dir = Math.sign(scrollY - startY), moved = Math.abs(scrollY - startY);
+    startY = scrollY;
+    if (dlg.open || moved < 8) return;
+    const c = innerHeight / 2;
+    if (c < stops[0].getBoundingClientRect().top || c > stops[stops.length - 1].getBoundingClientRect().bottom) { onStop = null; return; }
+    let near = stops[0];
+    for (const s of stops) if (Math.abs(mid(s) - c) < Math.abs(mid(near) - c)) near = s;
+    const target = near !== onStop ? near : stops[stops.indexOf(near) + dir];
+    if (!target) return;
+    onStop = target;
+    const delta = mid(target) - c;
+    if (Math.abs(delta) < 4) return;
+    aim = Math.round(scrollY + delta);
+    scrollTo({ top: scrollY + delta, behavior: calm.matches ? 'auto' : 'smooth' });
+  };
+  if ('onscrollend' in window) addEventListener('scrollend', settle);
+  else addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(settle, 140); }, { passive: true });
+
   /* Reveal suave ao rolar */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }

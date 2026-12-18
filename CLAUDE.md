@@ -25,6 +25,7 @@ Layout baseado no template do Figma "Minimalist 4-Slot Filmmaker Portfolio Templ
 - **Texto do hero**: selo "PRODUTOR AUDIOVISUAL • FILMMAKER"; título "Imagens que **contam histórias.**" (segunda linha em bold vermelho); subtítulo "Produção audiovisual, captação e edição para eventos, marcas e artistas. Criando narrativas visuais através de cada projeto."
 - **Vídeo no hero**: bastidores em loop. Tríptico com `bts-1/2/3.mp4` no desktop; no celular os 3 tocam em sequência em um único vídeo
 - **Projetos**: minimalistas (card com capa, categoria, título e play) e popup com vídeo, descrição e CTA
+- **Rolagem nos trabalhos**: dentro de "Trabalhos selecionados", cada rolagem para baixo ou para cima leva automaticamente ao próximo projeto (ou faixa de CTA), centralizado na tela. Uma rolagem longa vai para o mais próximo. Antes do primeiro card e depois da última faixa de CTA, a rolagem é livre. É feito em JS (`settle`, no evento `scrollend`), não com CSS scroll-snap, para não prender o resto da página. Respeita `prefers-reduced-motion`.
 - **Faixa de prova social**: carrossel rolando, só com nomes
 - **Sobre mim**: integrado ao bloco final do rodapé (fotos, texto curto, "8 clientes atendidos")
 - **Retenção / analytics**: não
