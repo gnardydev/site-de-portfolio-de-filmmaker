@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Lucas — Filmmaker</title>
+<meta name="claude:search" content="Site de portfólio de um filmmaker de eventos, festas e artistas da música. Página escura e minimalista com vídeos de bastidores no topo, quatro cards grandes de projetos que abrem um player de vídeo, uma seção sobre o filmmaker e contato por Instagram, WhatsApp e e-mail. Também chamado de showreel, portfólio de videomaker ou landing page de filmmaker.">
+<meta name="description" content="João Lucas, produtor audiovisual e filmmaker. Produção audiovisual, captação e edição para eventos, marcas e artistas.">
+<meta property="og:title" content="João Lucas — Filmmaker">
+<meta property="og:description" content="Produção audiovisual, captação e edição para eventos, marcas e artistas.">
+<meta property="og:image" content="assets/img/buteco-sessions.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   BRAND — 60 / 30 / 10
+   Dominante  #0B0B0E (fundo)
+   Secundária #F4F4F5 (texto, bordas, estrutura — usada com opacidade)
+   Destaque   #8B0000 (CTA e destaques — só aqui)
+   ========================================================= */
+:root{
+  --bg:#0B0B0E;
+  --fg:#F4F4F5;
+  --accent:#8B0000;
+  --fg-70:rgba(244,244,245,.70);
+  --fg-50:rgba(244,244,245,.50);
+  --fg-12:rgba(244,244,245,.12);
+  --fg-06:rgba(244,244,245,.06);
+  --bg-70:rgba(11,11,14,.70);
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --radius:14px;
+  --wrap:1200px;
+  --pad:clamp(20px,5vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-50)}
+
+/* ---------- CTA ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6em;background:var(--accent);color:var(--fg);font-weight:600;font-size:15px;letter-spacing:.01em;padding:15px 26px;border-radius:999px;transition:transform .25s ease,box-shadow .25s ease;white-space:nowrap}
+.btn svg{width:16px;height:16px;transition:transform .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--accent)}
+.btn:hover svg{transform:translateX(3px)}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--fg-12);border-radius:999px;padding:12px 20px;font-size:14px;font-weight:500;color:var(--fg-70);transition:border-color .2s,color .2s,background .2s}
+.pill svg{width:16px;height:16px;flex:none}
+.pill:hover{border-color:var(--fg-50);color:var(--fg);background:var(--fg-06)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:92svh;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
+.hero-media{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--bg)}
+.hero-media video{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 48%,rgba(11,11,14,.55),rgba(11,11,14,.82) 100%),
+    linear-gradient(to bottom,rgba(11,11,14,.6) 0%,rgba(11,11,14,0) 22%,rgba(11,11,14,0) 70%,var(--bg) 100%)}
+.brand{display:flex;align-items:center;gap:10px;padding:28px var(--pad) 0;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.rec{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:rec 1.6s ease-in-out infinite}
+@keyframes rec{0%,100%{opacity:1}50%{opacity:.25}}
+.hero-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px var(--pad) 32px}
+.tag{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-70);background:var(--fg-06);border:1px solid var(--fg-12);backdrop-filter:blur(8px);padding:6px 14px;border-radius:999px;margin-bottom:28px}
+.hero h1{font-size:clamp(48px,9vw,112px);font-weight:700;line-height:.98;letter-spacing:-.045em;max-width:none}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero p.sub{margin-top:26px;max-width:520px;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:var(--fg-70);letter-spacing:.01em}
+.hero .btn{margin-top:36px}
+.scroll-hint{display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:28px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-50)}
+.scroll-hint svg{width:14px;height:14px;animation:nudge 2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ---------- MARQUEE ---------- */
+.clients{border-top:1px solid var(--fg-06);border-bottom:1px solid var(--fg-06);padding:26px 0;display:flex;align-items:center;gap:32px;overflow:hidden}
+.clients .eyebrow{flex:none;padding-left:var(--pad);white-space:nowrap}
+.marquee{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marquee 32s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee ul{display:flex;align-items:center;list-style:none}
+.marquee li{display:flex;align-items:center;font-size:clamp(18px,2.2vw,26px);font-weight:500;letter-spacing:-.02em;color:var(--fg-70);white-space:nowrap}
+.marquee li::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin:0 36px;opacity:.85}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- WORK ---------- */
+.work{padding:clamp(72px,10vw,128px) 0 0}
+.work-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:32px}
+.work-head h2{font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.03em}
+.work-head span{white-space:nowrap;font-size:13px;color:var(--fg-50);font-variant-numeric:tabular-nums}
+.films{display:grid;gap:clamp(20px,3vw,36px)}
+.film{position:relative;display:block;width:100%;aspect-ratio:1203/727;border-radius:var(--radius);overflow:hidden;background:#141418;text-align:left;isolation:isolate}
+.film .media{position:absolute;inset:0;z-index:-1}
+.film .media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.film.vertical .media::before{content:"";position:absolute;inset:-40px;background:var(--poster) center/cover;filter:blur(40px) brightness(.55) saturate(1.1)}
+.film.vertical .media img{position:relative;object-fit:contain}
+.film::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(11,11,14,.85) 0%,rgba(11,11,14,.15) 45%,rgba(11,11,14,0) 70%);pointer-events:none}
+.film:hover .media img{transform:scale(1.03)}
+.film .num{position:absolute;top:22px;left:clamp(20px,4vw,56px);font-size:12px;letter-spacing:.12em;color:var(--fg-70);font-variant-numeric:tabular-nums}
+.film .info{position:absolute;left:clamp(20px,4vw,56px);right:120px;bottom:clamp(20px,3.5vw,40px)}
+.film .cat{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-70)}
+.film h3{margin-top:6px;font-size:clamp(28px,4.4vw,52px);font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.film .play{position:absolute;right:clamp(20px,4vw,48px);bottom:clamp(20px,3.5vw,40px);width:clamp(56px,6vw,76px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--bg-70);backdrop-filter:blur(10px);border:1px solid var(--fg-12);transition:background .3s,transform .3s,border-color .3s}
+.film .play svg{width:30%;height:30%;margin-left:6%}
+.film:hover .play{background:var(--accent);border-color:var(--accent);transform:scale(1.06)}
+
+.cta-row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:clamp(36px,5vw,56px) 0}
+.cta-row p{font-size:clamp(18px,2vw,22px);letter-spacing:-.01em;color:var(--fg-70)}
+.cta-row p strong{color:var(--fg);font-weight:500}
+
+/* ---------- ABOUT + CONTACT (rodapé integrado) ---------- */
+.closing{margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--fg-06);padding:clamp(72px,10vw,128px) 0 0}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,88px);align-items:center}
+.photos{position:relative;padding-bottom:12%}
+.photos .main{width:88%;aspect-ratio:4/5;object-fit:cover;object-position:62% center;border-radius:var(--radius)}
+.photos figure{position:absolute;right:0;bottom:0;width:36%;transform:rotate(3deg)}
+.photos figure img{width:100%;border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);border:1px solid var(--fg-12)}
+.photos figcaption{margin-top:10px;font-size:12px;color:var(--fg-50);text-align:center}
+.about h2{margin-top:14px;font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.045em;line-height:1.02}
+.about h2 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em}
+.about p.bio{margin-top:24px;color:var(--fg-70);max-width:46ch}
+.stat{margin-top:36px;display:flex;align-items:baseline;gap:14px}
+.stat b{font-size:clamp(56px,7vw,84px);line-height:1;font-weight:700;letter-spacing:-.05em;color:var(--accent)}
+.stat span{font-size:14px;color:var(--fg-70);line-height:1.35}
+
+.contact{margin-top:clamp(80px,11vw,140px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.contact h2{font-size:clamp(40px,7vw,88px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.contact h2 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em}
+.contact p{margin-top:20px;max-width:440px;color:var(--fg-70)}
+.contact .btn{margin-top:36px}
+.channels{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+
+.legal{margin-top:clamp(72px,9vw,112px);border-top:1px solid var(--fg-06);padding:28px 0 36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--fg-50)}
+.legal a:hover{color:var(--fg)}
+
+/* ---------- MODAL (overlay do template) ---------- */
+dialog.player{border:0;padding:0;margin:auto;background:var(--bg);color:var(--fg);width:min(1280px,94vw);max-height:92svh;border-radius:var(--radius);overflow:hidden;box-shadow:0 40px 120px -20px #000}
+dialog.player::backdrop{background:rgba(11,11,14,.88);backdrop-filter:blur(6px)}
+dialog.player[open]{display:grid;grid-template-columns:1fr minmax(300px,400px);animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.player .stage{background:#000;display:grid;place-items:center;min-height:0;aspect-ratio:16/9;max-height:92svh}
+dialog.player.is-vertical{width:fit-content}
+dialog.player.is-vertical[open]{grid-template-columns:auto minmax(300px,400px)}
+.player.is-vertical .stage{aspect-ratio:auto;height:min(86svh,760px);width:calc(min(86svh,760px) * 9 / 16)}
+.player video{width:100%;height:100%;object-fit:contain;background:#000;grid-area:1/1}
+.player .stage{display:grid}
+.player .loading{grid-area:1/1;place-self:center;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:13px;color:var(--fg-70);font-variant-numeric:tabular-nums;background:var(--bg-70);padding:18px 22px;border-radius:12px}
+.player .loading[hidden]{display:none}
+.spin{width:28px;height:28px;border-radius:50%;border:2px solid var(--fg-12);border-top-color:var(--fg);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.player .panel{border-left:1px solid var(--fg-12);padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.player .panel h3{margin-top:10px;font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.player .panel hr{width:48px;height:2px;border:0;background:var(--accent);margin:22px 0}
+.player .panel p{color:var(--fg-70);font-size:15px}
+.player .panel .btn{margin-top:32px;align-self:flex-start}
+.player .close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg-70);border:1px solid var(--fg-12);z-index:2;transition:border-color .2s}
+.player .close:hover{border-color:var(--fg-50)}
+.player .close svg{width:16px;height:16px}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width:860px){
+  .about{grid-template-columns:1fr}
+  .photos{max-width:520px}
+  dialog.player[open]{grid-template-columns:1fr;overflow:auto}
+  .player .stage{max-height:62svh}
+  dialog.player.is-vertical{width:min(1280px,94vw)}
+  dialog.player.is-vertical[open]{grid-template-columns:1fr}
+  .player.is-vertical .stage{height:62svh;width:auto}
+  .player .panel{border-left:0;border-top:1px solid var(--fg-12)}
+}
+@media (max-width:640px){
+  .hero-media{grid-template-columns:1fr}
+  .hero-media video:not(:first-child){display:none}
+  .clients{flex-direction:column;align-items:stretch;gap:16px}
+  .clients .eyebrow{padding-left:var(--pad)}
+  .film{aspect-ratio:4/5}
+  .film .info{right:90px}
+  .cta-row{flex-direction:column;align-items:flex-start}
+  .legal{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= HERO ======================= -->
+<header class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <video data-src="assets/video/bts-1.mp4" poster="assets/img/bts-1.jpg" muted loop playsinline></video>
+    <video data-src="assets/video/bts-2.mp4" poster="assets/img/bts-2.jpg" muted loop playsinline></video>
+    <video data-src="assets/video/bts-3.mp4" poster="assets/img/bts-3.jpg" muted loop playsinline></video>
+  </div>
+
+  <div class="brand"><span class="rec" aria-hidden="true"></span>João Lucas</div>
+
+  <div class="hero-body">
+    <span class="tag">Produtor audiovisual • Filmmaker</span>
+    <h1>Imagens que<br><em>contam histórias.</em></h1>
+    <p class="sub">Produção audiovisual, captação e edição para eventos, marcas e artistas. Criando narrativas visuais através de cada projeto.</p>
+    <a class="btn js-cta" href="https://ig.me/m/joaomnzes_" target="_blank" rel="noopener">Entre em contato
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
+
+  <a class="scroll-hint" href="#trabalhos">Trabalhos selecionados
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v12M2 8l5 5 5-5"/></svg></a>
+</header>
+
+<!-- ======================= CLIENTES ======================= -->
+<section class="clients" aria-label="Clientes e parceiros">
+  <span class="eyebrow">Clientes &amp; parceiros</span>
+  <div class="marquee">
+    <div class="marquee-track">
+      <ul>
+        <li>Buteco Sessions</li><li>Aura Mitra</li><li>Festa Karibe</li><li>Baile da Sion</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li>Buteco Sessions</li><li>Aura Mitra</li><li>Festa Karibe</li><li>Baile da Sion</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li>Buteco Sessions</li><li>Aura Mitra</li><li>Festa Karibe</li><li>Baile da Sion</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li>Buteco Sessions</li><li>Aura Mitra</li><li>Festa Karibe</li><li>Baile da Sion</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<main>
+<!-- ======================= TRABALHOS ======================= -->
+<section class="work" id="trabalhos">
+  <div class="wrap">
+    <div class="work-head reveal">
+      <h2>Trabalhos selecionados</h2>
+      <span>04 projetos</span>
+    </div>
+
+    <div class="films">
+      <button class="film reveal" data-video="assets/video/buteco-sessions.mp4"
+        data-cat="Sessão ao vivo" data-title="Buteco Sessions"
+        data-desc="Sessão musical gravada ao vivo. Câmera na mão, perto do DJ e da pista, para levar o clima do bar para a tela.">
+        <div class="media"><img src="assets/img/buteco-sessions.jpg" alt="" loading="lazy"></div>
+        <span class="num">01</span>
+        <div class="info"><span class="cat">Sessão ao vivo</span><h3>Buteco Sessions</h3></div>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg></span>
+      </button>
+
+      <button class="film vertical reveal" style="--poster:url('assets/img/aura-mitra.jpg')" data-video="assets/video/aura-mitra.mp4" data-vertical
+        data-cat="Vídeo oficial" data-title="Aura Mitra Oficial"
+        data-desc="Vídeo oficial em formato vertical, pensado para Reels e Stories, com a presença do artista e a luz da pista no centro.">
+        <div class="media"><img src="assets/img/aura-mitra.jpg" alt="" loading="lazy"></div>
+        <span class="num">02</span>
+        <div class="info"><span class="cat">Vídeo oficial</span><h3>Aura Mitra Oficial</h3></div>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg></span>
+      </button>
+    </div>
+
+    <div class="cta-row reveal">
+      <p><strong>Tem um evento chegando?</strong> Bora registrar.</p>
+      <a class="btn js-cta" href="https://ig.me/m/joaomnzes_" target="_blank" rel="noopener">Entre em contato
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="films">
+      <button class="film reveal" data-video="assets/video/festa-karibe.mp4"
+        data-cat="Aftermovie" data-title="Festa Karibe"
+        data-desc="Aftermovie da festa: palco, telão e pista montados no ritmo da música, para quem esteve lá e para quem quer estar na próxima.">
+        <div class="media"><img src="assets/img/festa-karibe.jpg" alt="" loading="lazy"></div>
+        <span class="num">03</span>
+        <div class="info"><span class="cat">Aftermovie</span><h3>Festa Karibe</h3></div>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg></span>
+      </button>
+
+      <button class="film reveal" data-video="assets/video/baile-da-sion.mp4"
+        data-cat="Aftermovie" data-title="Baile da Sion"
+        data-desc="Aftermovie com trechos em preto e branco e tons quentes, alternando a intensidade da pista com momentos de detalhe.">
+        <div class="media"><img src="assets/img/baile-da-sion.jpg" alt="" loading="lazy"></div>
+        <span class="num">04</span>
+        <div class="info"><span class="cat">Aftermovie</span><h3>Baile da Sion</h3></div>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg></span>
+      </button>
+    </div>
+
+    <div class="cta-row reveal">
+      <p><strong>Quer um vídeo assim</strong> para a sua festa ou o seu som?</p>
+      <a class="btn js-cta" href="https://ig.me/m/joaomnzes_" target="_blank" rel="noopener">Entre em contato
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ======================= SOBRE + CONTATO (rodapé integrado) ======================= -->
+<footer class="closing" id="contato">
+  <div class="wrap">
+    <div class="about">
+      <div class="photos reveal">
+        <img class="main" src="assets/img/foto-joao.jpg" alt="João Lucas filmando em uma festa, sob luz laranja" loading="lazy">
+        <figure>
+          <img src="assets/img/story-dropstudio.jpg" alt="Story da @dropstudiomg marcando @joaomnzes_ nos bastidores de um evento" loading="lazy">
+          <figcaption>Nos bastidores, via @dropstudiomg</figcaption>
+        </figure>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Por trás da câmera</span>
+        <h2>Oi, eu sou <em>o João.</em></h2>
+        <p class="bio">Filmo eventos, festas e artistas da música. Meu lugar é no meio da pista, perto de quem toca e de quem dança, para que o vídeo tenha a mesma energia da noite.</p>
+        <div class="stat"><b>8</b><span>clientes<br>atendidos</span></div>
+      </div>
+    </div>
+
+    <div class="contact reveal">
+      <span class="eyebrow">Contato</span>
+      <h2 style="margin-top:16px">Vamos criar <em>juntos.</em></h2>
+      <p>Disponível para eventos, festas, artistas e marcas.</p>
+      <a class="btn js-cta" href="https://ig.me/m/joaomnzes_" target="_blank" rel="noopener">Entre em contato
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <div class="channels">
+        <a class="pill" href="https://www.instagram.com/joaomnzes_/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@joaomnzes_</a>
+        <a class="pill" href="https://wa.me/5531973067133" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 2.6 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-2.3-1.6-2.8-2.8l.9-1-1-2z" stroke-width="1.4"/></svg>WhatsApp</a>
+        <a class="pill" href="mailto:joaolucasmanepomuceno@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>joaolucasmanepomuceno@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="legal">
+      <span>© <span id="year">2026</span> João Lucas — Filmmaker</span>
+      <a href="https://www.instagram.com/joaomnzes_/" target="_blank" rel="noopener">@joaomnzes_</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================= PLAYER (overlay) ======================= -->
+<dialog class="player" id="player" aria-label="Player de vídeo">
+  <button class="close" type="button" aria-label="Fechar">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  <div class="stage"><video controls playsinline preload="none"></video><div class="loading" hidden><span class="spin"></span><span class="pct">Carregando vídeo…</span></div></div>
+  <div class="panel">
+    <span class="eyebrow" data-f="cat"></span>
+    <h3 data-f="title"></h3>
+    <hr>
+    <p data-f="desc"></p>
+    <a class="btn js-cta" href="https://ig.me/m/joaomnzes_" target="_blank" rel="noopener">Entre em contato
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Vídeos: baixados como blob para tocar em qualquer navegador (inclusive iPhone),
+     mesmo quando o servidor não entrega o arquivo em partes */
+  const blobs = {};
+  const getBlob = (url, onProgress) => blobs[url] || (blobs[url] = (async () => {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(res.status);
+    const total = +res.headers.get('Content-Length') || 0;
+    if (!res.body || !onProgress) return URL.createObjectURL(await res.blob());
+    const reader = res.body.getReader(), parts = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value); got += value.length; onProgress(got, total);
+    }
+    return URL.createObjectURL(new Blob(parts, { type: 'video/mp4' }));
+  })().catch(e => { delete blobs[url]; throw e; }));
+
+  /* Player overlay */
+  const dlg = document.getElementById('player');
+  const vid = dlg.querySelector('video');
+  const load = dlg.querySelector('.loading'), pct = load.querySelector('.pct');
+  const set = (k, v) => dlg.querySelector(`[data-f="${k}"]`).textContent = v;
+  const mb = n => (n / 1048576).toFixed(1).replace('.', ',');
+  let current = '';
+  document.querySelectorAll('.film').forEach(card => {
+    card.setAttribute('aria-label', `Assistir ${card.dataset.title}`);
+    card.addEventListener('click', async () => {
+      const url = card.dataset.video;
+      current = url;
+      set('cat', card.dataset.cat); set('title', card.dataset.title); set('desc', card.dataset.desc);
+      dlg.classList.toggle('is-vertical', card.hasAttribute('data-vertical'));
+      vid.removeAttribute('src'); vid.load();
+      vid.poster = card.querySelector('img').src;
+      load.hidden = false; pct.textContent = 'Carregando vídeo…';
+      dlg.showModal();
+      try {
+        const src = await getBlob(url, (got, total) => {
+          if (current === url) pct.textContent = total ? `Carregando ${Math.round(got / total * 100)}%` : `Carregando ${mb(got)} MB`;
+        });
+        if (current !== url || !dlg.open) return;
+        load.hidden = true;
+        vid.src = src;
+        vid.play().catch(() => {});
+      } catch (e) {
+        if (current !== url) return;
+        load.hidden = true; vid.src = url; /* tenta direto se o download falhar */
+      }
+    });
+  });
+  const close = () => dlg.close();
+  dlg.querySelector('.close').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => { current = ''; vid.pause(); vid.removeAttribute('src'); vid.load(); load.hidden = true; });
+
+  /* Hero: bastidores em loop (no celular, um vídeo por vez em sequência) */
+  const heroVids = [...document.querySelectorAll('.hero-media video')];
+  const srcs = heroVids.map(v => v.dataset.src);
+  const heroSrc = {};
+  const mq = matchMedia('(max-width:640px)');
+  const first = heroVids[0];
+  let i = 0;
+  const show = async (v, url) => {
+    try { heroSrc[url] = heroSrc[url] || await getBlob(url); } catch (e) { heroSrc[url] = url; }
+    if (v.dataset.on !== url) { v.dataset.on = url; v.src = heroSrc[url]; }
+    v.play().catch(() => {});
+  };
+  const next = () => { i = (i + 1) % srcs.length; show(first, srcs[i]); };
+  const applyMode = () => {
+    if (mq.matches) {
+      first.loop = false; first.addEventListener('ended', next);
+      heroVids.slice(1).forEach(v => v.pause());
+      show(first, srcs[i]);
+    } else {
+      first.loop = true; first.removeEventListener('ended', next);
+      i = 0; heroVids.forEach((v, k) => show(v, srcs[k]));
+    }
+  };
+  applyMode(); mq.addEventListener('change', applyMode);
+
+  /* Reveal suave ao rolar */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
