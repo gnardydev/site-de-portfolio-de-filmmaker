@@ -145,7 +145,9 @@ dialog.player[open]{display:grid;grid-template-columns:1fr minmax(300px,400px);a
 dialog.player.is-vertical{width:fit-content}
 dialog.player.is-vertical[open]{grid-template-columns:auto minmax(300px,400px)}
 .player.is-vertical .stage{aspect-ratio:auto;height:min(86svh,760px);width:calc(min(86svh,760px) * 9 / 16)}
-.player video{width:100%;height:100%;object-fit:contain;background:#000;grid-area:1/1}
+.player .stage{position:relative}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.player .loading{position:relative;z-index:1}
 .player .stage{display:grid}
 .player .loading{grid-area:1/1;place-self:center;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:13px;color:var(--fg-70);font-variant-numeric:tabular-nums;background:var(--bg-70);padding:18px 22px;border-radius:12px}
 .player .loading[hidden]{display:none}
@@ -168,12 +170,17 @@ dialog.player.is-vertical[open]{grid-template-columns:auto minmax(300px,400px)}
 @media (max-width:860px){
   .about{grid-template-columns:1fr}
   .photos{max-width:520px}
-  dialog.player[open]{grid-template-columns:1fr;overflow:auto}
-  .player .stage{max-height:62svh}
-  dialog.player.is-vertical{width:min(1280px,94vw)}
-  dialog.player.is-vertical[open]{grid-template-columns:1fr}
-  .player.is-vertical .stage{height:62svh;width:auto}
-  .player .panel{border-left:0;border-top:1px solid var(--fg-12)}
+  /* celular/tablet: player em tela cheia, vídeo em cima e uma faixa compacta com título e botão embaixo */
+  dialog.player,dialog.player.is-vertical{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;inset:0;border-radius:0;box-shadow:none}
+  dialog.player[open],dialog.player.is-vertical[open]{display:flex;flex-direction:column;overflow:hidden}
+  .player .stage,.player.is-vertical .stage{flex:1 1 auto;min-height:0;width:100%;height:auto;max-height:none;aspect-ratio:auto}
+  .player .panel{flex:none;border-left:0;border-top:1px solid var(--fg-12);padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center;overflow:visible}
+  .player .panel .eyebrow{grid-column:1;grid-row:1}
+  .player .panel h3{grid-column:1;grid-row:2;margin-top:2px;font-size:22px}
+  .player .panel hr{display:none}
+  .player .panel p{grid-column:1/-1;grid-row:3;margin-top:10px;font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .player .panel .btn{grid-column:2;grid-row:1/3;margin:0;align-self:center;padding:12px 18px;font-size:14px}
+  .player .close{top:calc(12px + env(safe-area-inset-top,0px));right:12px}
 }
 @media (max-width:640px){
   .hero-media{grid-template-columns:1fr}
@@ -197,9 +204,9 @@ dialog.player.is-vertical[open]{grid-template-columns:auto minmax(300px,400px)}
 <!-- ======================= HERO ======================= -->
 <header class="hero">
   <div class="hero-media" aria-hidden="true">
-    <video data-src="assets/video/bts-1.mp4" poster="assets/img/bts-1.jpg" muted loop playsinline></video>
-    <video data-src="assets/video/bts-2.mp4" poster="assets/img/bts-2.jpg" muted loop playsinline></video>
-    <video data-src="assets/video/bts-3.mp4" poster="assets/img/bts-3.jpg" muted loop playsinline></video>
+    <video data-src="assets/video/bts-1.mp4" poster="assets/img/bts-1.jpg" muted loop playsinline autoplay preload="auto"></video>
+    <video data-src="assets/video/bts-2.mp4" poster="assets/img/bts-2.jpg" muted loop playsinline autoplay preload="auto"></video>
+    <video data-src="assets/video/bts-3.mp4" poster="assets/img/bts-3.jpg" muted loop playsinline autoplay preload="auto"></video>
   </div>
 
   <div class="brand"><span class="rec" aria-hidden="true"></span>João Lucas</div>
@@ -250,7 +257,7 @@ dialog.player.is-vertical[open]{grid-template-columns:auto minmax(300px,400px)}
       <button class="film reveal" data-video="assets/video/buteco-sessions.mp4"
         data-cat="Sessão ao vivo" data-title="Buteco Sessions"
         data-desc="Sessão musical gravada ao vivo. Câmera na mão, perto do DJ e da pista, para levar o clima do bar para a tela.">
-        <div class="media"><img src="assets/img/buteco-sessions.jpg" alt="" loading="lazy"></div>
+        <div class="media"><img src="assets/img/buteco-sessions.jpg" alt="" loading="lazy" style="object-position:72% center"></div>
         <span class="num">01</span>
         <div class="info"><span class="cat">Sessão ao vivo</span><h3>Buteco Sessions</h3></div>
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg></span>
@@ -362,8 +369,9 @@ dialog.player.is-vertical[open]{grid-template-columns:auto minmax(300px,400px)}
 (() => {
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* Vídeos: baixados como blob para tocar em qualquer navegador (inclusive iPhone),
-     mesmo quando o servidor não entrega o arquivo em partes */
+  /* Vídeos: tocam direto do arquivo (streaming, começa em 1–2 s e funciona no iPhone).
+     Se o servidor não conseguir entregar assim (ex.: visualizador do Claude), baixa o arquivo
+     inteiro e toca como blob, mostrando a % de carregamento. */
   const blobs = {};
   const getBlob = (url, onProgress) => blobs[url] || (blobs[url] = (async () => {
     const res = await fetch(url);
@@ -380,60 +388,66 @@ dialog.player.is-vertical[open]{grid-template-columns:auto minmax(300px,400px)}
     return URL.createObjectURL(new Blob(parts, { type: 'video/mp4' }));
   })().catch(e => { delete blobs[url]; throw e; }));
 
+  /* toca em <video> direto; se der erro ou nada carregar em 8 s, cai para o blob */
+  const playIn = (v, url, onProgress, onReady) => {
+    let done = false, t;
+    const finish = () => { done = true; clearTimeout(t); v.removeEventListener('error', fail); v.removeEventListener('loadeddata', ok); };
+    const ok = () => { if (v.dataset.want !== url) return; finish(); onReady && onReady(); };
+    const fail = async () => {
+      if (done || v.dataset.want !== url) return;
+      finish();
+      try {
+        const b = await getBlob(url, onProgress);
+        if (v.dataset.want !== url) return;
+        v.src = b; v.play().catch(() => {});
+      } catch (e) {}
+      onReady && onReady();
+    };
+    v.dataset.want = url;
+    v.addEventListener('error', fail); v.addEventListener('loadeddata', ok);
+    t = setTimeout(() => { if (v.readyState < 1) fail(); }, 8000);
+    v.src = url;
+    v.play().catch(() => {});
+  };
+
   /* Player overlay */
   const dlg = document.getElementById('player');
   const vid = dlg.querySelector('video');
   const load = dlg.querySelector('.loading'), pct = load.querySelector('.pct');
   const set = (k, v) => dlg.querySelector(`[data-f="${k}"]`).textContent = v;
   const mb = n => (n / 1048576).toFixed(1).replace('.', ',');
-  let current = '';
   document.querySelectorAll('.film').forEach(card => {
     card.setAttribute('aria-label', `Assistir ${card.dataset.title}`);
-    card.addEventListener('click', async () => {
+    card.addEventListener('click', () => {
       const url = card.dataset.video;
-      current = url;
       set('cat', card.dataset.cat); set('title', card.dataset.title); set('desc', card.dataset.desc);
       dlg.classList.toggle('is-vertical', card.hasAttribute('data-vertical'));
-      vid.removeAttribute('src'); vid.load();
       vid.poster = card.querySelector('img').src;
       load.hidden = false; pct.textContent = 'Carregando vídeo…';
       dlg.showModal();
-      try {
-        const src = await getBlob(url, (got, total) => {
-          if (current === url) pct.textContent = total ? `Carregando ${Math.round(got / total * 100)}%` : `Carregando ${mb(got)} MB`;
-        });
-        if (current !== url || !dlg.open) return;
-        load.hidden = true;
-        vid.src = src;
-        vid.play().catch(() => {});
-      } catch (e) {
-        if (current !== url) return;
-        load.hidden = true; vid.src = url; /* tenta direto se o download falhar */
-      }
+      /* play() dentro do toque: o iPhone deixa tocar com som */
+      playIn(vid, url,
+        (got, total) => { if (vid.dataset.want === url) pct.textContent = total ? `Carregando ${Math.round(got / total * 100)}%` : `Carregando ${mb(got)} MB`; },
+        () => { if (vid.dataset.want === url) load.hidden = true; });
     });
   });
   const close = () => dlg.close();
   dlg.querySelector('.close').addEventListener('click', close);
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-  dlg.addEventListener('close', () => { current = ''; vid.pause(); vid.removeAttribute('src'); vid.load(); load.hidden = true; });
+  dlg.addEventListener('close', () => { vid.dataset.want = ''; vid.pause(); vid.removeAttribute('src'); vid.load(); load.hidden = true; });
 
   /* Hero: bastidores em loop (no celular, um vídeo por vez em sequência) */
   const heroVids = [...document.querySelectorAll('.hero-media video')];
   const srcs = heroVids.map(v => v.dataset.src);
-  const heroSrc = {};
   const mq = matchMedia('(max-width:640px)');
   const first = heroVids[0];
   let i = 0;
-  const show = async (v, url) => {
-    try { heroSrc[url] = heroSrc[url] || await getBlob(url); } catch (e) { heroSrc[url] = url; }
-    if (v.dataset.on !== url) { v.dataset.on = url; v.src = heroSrc[url]; }
-    v.play().catch(() => {});
-  };
+  const show = (v, url) => { if (v.dataset.want === url) { v.play().catch(() => {}); return; } playIn(v, url); };
   const next = () => { i = (i + 1) % srcs.length; show(first, srcs[i]); };
   const applyMode = () => {
     if (mq.matches) {
       first.loop = false; first.addEventListener('ended', next);
-      heroVids.slice(1).forEach(v => v.pause());
+      heroVids.slice(1).forEach(v => { v.pause(); v.dataset.want = ''; v.removeAttribute('src'); v.load(); });
       show(first, srcs[i]);
     } else {
       first.loop = true; first.removeEventListener('ended', next);

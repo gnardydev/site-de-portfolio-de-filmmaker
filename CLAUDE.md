@@ -38,7 +38,11 @@ Layout baseado no template do Figma "Minimalist 4-Slot Filmmaker Portfolio Templ
 | 3 | Festa Karibe | Aftermovie | assets/video/festa-karibe.mp4 | assets/img/festa-karibe.jpg | Aftermovie da festa: palco, telão e pista montados no ritmo da música, para quem esteve lá e para quem quer estar na próxima. |
 | 4 | Baile da Sion | Aftermovie | assets/video/baile-da-sion.mp4 | assets/img/baile-da-sion.jpg | Aftermovie com trechos em preto e branco e tons quentes, alternando a intensidade da pista com momentos de detalhe. |
 
-**Carregamento**: os vídeos (hero e popups) não usam `src` direto. O JS baixa o arquivo com `fetch` e toca como `blob:`, com um indicador de % no popup. Isso faz os vídeos funcionarem no visualizador do Claude e no iPhone, mesmo quando o servidor não entrega o arquivo em partes. No hero o caminho fica em `data-src`.
+**Carregamento** (função `playIn`): o vídeo toca direto do arquivo, em streaming, e o `play()` é chamado dentro do toque para o iPhone deixar tocar com som. Se der erro, ou se nada carregar em 8 s (como no visualizador do Claude), o JS baixa o arquivo inteiro com `fetch` e toca como `blob:`, mostrando a % de carregamento. No hero, o caminho fica em `data-src`.
+
+**Player no celular** (≤860px): tela cheia, com o vídeo ocupando o espaço de cima (`object-fit: contain`, vertical ou horizontal) e uma faixa compacta embaixo com categoria, título, botão "Entre em contato" e a descrição em 2 linhas. No desktop continua o popup do template, com o vídeo à esquerda e o painel à direita.
+
+**Capas**: tiradas dos vídeos ORIGINAIS (não dos comprimidos). Para cada uma, o frame mais nítido de uma janela de 3 s (pela variância do Laplaciano), JPEG q88 com leve unsharp, até 1920px. Buteco 1920×1080 (no card, `object-position:72%` para enquadrar melhor no celular); Aura 1080×1920; Karibe 900×530 (recortada para tirar o fundo preto da plateia); Sion 1080×566 (frame do grupo na parede de polaroids). As fontes da Karibe e da Sion já são de baixa resolução, então essas capas não ficam mais nítidas que isso.
 
 Os vídeos estão hospedados na própria pasta, em H.264 com faststart e resolução de até 1280px (7 a 11 MB cada). Só carregam quando alguém abre o popup. Para trocar um vídeo, comprima de novo com `ffmpeg -c:v libx264 -crf 29 -maxrate 1.4M -bufsize 2.8M -movflags +faststart`. Card vertical: adicionar a classe `vertical`, `data-vertical` e `style="--poster:url(...)"`.
 
