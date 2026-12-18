@@ -7,13 +7,13 @@ Layout baseado no template do Figma "Minimalist 4-Slot Filmmaker Portfolio Templ
 ## Configuração
 - **Nome / marca**: João Lucas (título da aba: "João Lucas — Filmmaker")
 - **Nicho**: eventos, festas, nightlife e artistas da música (DJs, sessões ao vivo, aftermovies)
-- **Estilo / vibe**: minimal e elegante. Inter (títulos com tracking negativo) com toques em Instrument Serif itálico
+- **Estilo / vibe**: minimal e elegante. só Inter (títulos com tracking negativo). Nos títulos, a parte de destaque (`<em>`) fica em bold e no vermelho de destaque, igual ao botão: "contam histórias.", "o João." e "juntos." (antes era Instrument Serif itálico, trocado a pedido do João)
 - **Referência**: o template do Figma acima
 
 ## Cores da marca
 - **Dominante (60%)**: `#0B0B0E`, quase preto (fundo)
 - **Secundária (30%)**: `#F4F4F5`, off-white (texto, bordas, estrutura; usada com opacidade em `--fg-70/50/12/06`)
-- **Destaque (10%)**: `#8B0000`, vermelho escuro (escolhido pelo João; antes era #E5484D) (botões de contato, ponto REC, número em destaque, separadores do carrossel, linha do popup, hover do play)
+- **Destaque (10%)**: `#8B0000`, vermelho escuro (escolhido pelo João; antes era #E5484D) (botões de contato, ponto REC, número em destaque, partes de destaque dos títulos, separadores do carrossel, linha do popup, hover do play)
 
 ## Funil
 - **Tipo**: DM (Instagram)
@@ -22,7 +22,7 @@ Layout baseado no template do Figma "Minimalist 4-Slot Filmmaker Portfolio Templ
 
 ## Estrutura
 - **Navegação**: sem menu. Só "JOÃO LUCAS" com ponto REC no topo do hero, sem cabeçalho fixo
-- **Texto do hero**: selo "PRODUTOR AUDIOVISUAL • FILMMAKER"; título "Imagens que *contam histórias.*" (segunda linha em Instrument Serif itálico); subtítulo "Produção audiovisual, captação e edição para eventos, marcas e artistas. Criando narrativas visuais através de cada projeto."
+- **Texto do hero**: selo "PRODUTOR AUDIOVISUAL • FILMMAKER"; título "Imagens que **contam histórias.**" (segunda linha em bold vermelho); subtítulo "Produção audiovisual, captação e edição para eventos, marcas e artistas. Criando narrativas visuais através de cada projeto."
 - **Vídeo no hero**: bastidores em loop. Tríptico com `bts-1/2/3.mp4` no desktop; no celular os 3 tocam em sequência em um único vídeo
 - **Projetos**: minimalistas (card com capa, categoria, título e play) e popup com vídeo, descrição e CTA
 - **Faixa de prova social**: carrossel rolando, só com nomes
